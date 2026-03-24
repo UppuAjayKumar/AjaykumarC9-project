@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Mentors - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Expert Mentors</h2>
+            <p class="section-subtitle">Connect with industry experts and successful entrepreneurs who can guide you to success</p>
+        </div>
+
+        <div class="filters">
+            <select class="filter-select" id="expertiseFilter">
+                <option value="">All Expertise Areas</option>
+                <option value="Technology">Technology</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Operations">Operations</option>
+                <option value="Strategy">Strategy</option>
+                <option value="Leadership">Leadership</option>
+            </select>
+            <select class="filter-select" id="industryFilter">
+                <option value="">All Industries</option>
+                <option value="Technology">Technology</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Finance">Finance</option>
+                <option value="Retail">Retail</option>
+                <option value="Manufacturing">Manufacturing</option>
+            </select>
+        </div>
+
+        <div class="grid-3" id="mentorsGrid">
+            {% for mentor in mentors %}
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ mentor.name.0 }}</div>
+                    <div class="profile-info">
+                        <h3>{{ mentor.name }}</h3>
+                        <p class="profile-designation">{{ mentor.designation }}</p>
+                        <p class="profile-company">{{ mentor.company }}</p>
+                    </div>
+                </div>
+                <div class="profile-expertise">
+                    <span class="expertise-tag">{{ mentor.expertise }}</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ mentor.bio|truncatewords:20 }}</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">{{ mentor.experience_years }}+</div>
+                        <div class="profile-stat-label">Years Exp.</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">{{ mentor.rating }}</div>
+                        <div class="profile-stat-label">Rating</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">{{ mentor.sessions_completed }}</div>
+                        <div class="profile-stat-label">Sessions</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('{{ mentor.id }}', '{{ mentor.name }}')">
+                    <i class="fas fa-calendar"></i> Book Session
+                </button>
+            </div>
+            {% empty %}
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">S</div>
+                    <div class="profile-info">
+                        <h3>Sarah Johnson</h3>
+                        <p class="profile-designation">CEO & Founder</p>
+                        <p class="profile-company">TechStart Inc.</p>
+                    </div>
+                </div>
+                <div class="profile-expertise">
+                    <span class="expertise-tag">Technology</span>
+                    <span class="expertise-tag">Strategy</span>
+                    <span class="expertise-tag">Leadership</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Experienced tech entrepreneur with 15+ years in building successful startups from idea to exit.</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">15+</div>
+                        <div class="profile-stat-label">Years Exp.</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">4.9</div>
+                        <div class="profile-stat-label">Rating</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">250</div>
+                        <div class="profile-stat-label">Sessions</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('1', 'Sarah Johnson')">
+                    <i class="fas fa-calendar"></i> Book Session
+                </button>
+            </div>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">M</div>
+                    <div class="profile-info">
+                        <h3>Michael Chen</h3>
+                        <p class="profile-designation">Venture Partner</p>
+                        <p class="profile-company">Capital Ventures</p>
+                    </div>
+                </div>
+                <div class="profile-expertise">
+                    <span class="expertise-tag">Finance</span>
+                    <span class="expertise-tag">Strategy</span>
+                    <span class="expertise-tag">Operations</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Former investment banker with deep expertise in fundraising, financial modeling, and business scaling.</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">12+</div>
+                        <div class="profile-stat-label">Years Exp.</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">4.8</div>
+                        <div class="profile-stat-label">Rating</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">180</div>
+                        <div class="profile-stat-label">Sessions</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('2', 'Michael Chen')">
+                    <i class="fas fa-calendar"></i> Book Session
+                </button>
+            </div>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">P</div>
+                    <div class="profile-info">
+                        <h3>Priya Patel</h3>
+                        <p class="profile-designation">Marketing Director</p>
+                        <p class="profile-company">GrowthLabs</p>
+                    </div>
+                </div>
+                <div class="profile-expertise">
+                    <span class="expertise-tag">Marketing</span>
+                    <span class="expertise-tag">Digital Strategy</span>
+                    <span class="expertise-tag">Branding</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Digital marketing expert specializing in growth hacking, user acquisition, and brand building for startups.</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">10+</div>
+                        <div class="profile-stat-label">Years Exp.</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">4.7</div>
+                        <div class="profile-stat-label">Rating</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">320</div>
+                        <div class="profile-stat-label">Sessions</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('3', 'Priya Patel')">
+                    <i class="fas fa-calendar"></i> Book Session
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Book Session</h3>
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+        </div>
+        <form id="bookingForm">
+            <input type="hidden" id="mentorId">
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">Booking session with: <strong id="mentorNameDisplay"></strong></p>
+            <div class="form-group">
+                <label class="form-label">Preferred Date</label>
+                <input type="date" class="form-input" id="bookingDate" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Preferred Time</label>
+                <input type="time" class="form-input" id="bookingTime" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Notes (Optional)</label>
+                <textarea class="form-textarea" id="bookingNotes" placeholder="What would you like to discuss?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-check"></i> Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openBookingModal(mentorId, mentorName) {
+        document.getElementById('mentorId').value = mentorId;
+        document.getElementById('mentorNameDisplay').textContent = mentorName;
+        document.getElementById('bookingModal').classList.add('show');
+        
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('bookingDate').min = tomorrow.toISOString().split('T')[0];
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModal').classList.remove('show');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const personId = document.getElementById('mentorId').value;
+        const date = document.getElementById('bookingDate').value;
+        const time = document.getElementById('bookingTime').value;
+        const notes = document.getElementById('bookingNotes').value;
+        const bookingType = 'mentor';
+
+        try {
+            const response = await fetch('/book-mentor/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    person_id: personId,
+                    booking_type: bookingType,
+                    date: date,
+                    time: time,
+                    notes: notes
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message);
+                closeBookingModal();
+            } else {
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeBookingModal();
+        }
+    });
+
+    document.getElementById('expertiseFilter').addEventListener('change', filterMentors);
+    document.getElementById('industryFilter').addEventListener('change', filterMentors);
+
+    function filterMentors() {
+        const expertise = document.getElementById('expertiseFilter').value.toLowerCase();
+        const industry = document.getElementById('industryFilter').value.toLowerCase();
+        const cards = document.querySelectorAll('.profile-card');
+
+        cards.forEach(card => {
+            const cardText = card.textContent.toLowerCase();
+            const matchesExpertise = !expertise || cardText.includes(expertise);
+            const matchesIndustry = !industry || cardText.includes(industry);
+            
+            card.style.display = matchesExpertise && matchesIndustry ? 'block' : 'none';
+        });
+    }
+</script>
+{% endblock %}

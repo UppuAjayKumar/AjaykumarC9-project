@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}Business Plan Generator - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Business Plan Generator</h2>
+            <p class="section-subtitle">Create a comprehensive business plan in minutes with our step-by-step wizard</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="wizard-steps">
+                <div class="wizard-step active" data-step="1">1</div>
+                <div class="wizard-step" data-step="2">2</div>
+                <div class="wizard-step" data-step="3">3</div>
+                <div class="wizard-step" data-step="4">4</div>
+                <div class="wizard-step" data-step="5">5</div>
+            </div>
+
+            <div class="card">
+                <form id="businessPlanForm">
+                    <!-- Step 1: Business Overview -->
+                    <div class="wizard-content active" data-step="1">
+                        <h3 style="margin-bottom: 1.5rem;">Business Overview</h3>
+                        <div class="form-group">
+                            <label class="form-label">Business Name</label>
+                            <input type="text" class="form-input" id="businessName" placeholder="Enter your business name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Business Description</label>
+                            <textarea class="form-textarea" id="businessDescription" placeholder="Describe what your business does" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Industry</label>
+                            <select class="form-select" id="planIndustry" required>
+                                <option value="">Select Industry</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Manufacturing">Manufacturing</option>
+                                <option value="Food & Beverage">Food & Beverage</option>
+                                <option value="Real Estate">Real Estate</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Target Market -->
+                    <div class="wizard-content" data-step="2">
+                        <h3 style="margin-bottom: 1.5rem;">Target Market Analysis</h3>
+                        <div class="form-group">
+                            <label class="form-label">Target Customers</label>
+                            <input type="text" class="form-input" id="targetCustomer" placeholder="Who are your target customers?" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Market Size</label>
+                            <input type="text" class="form-input" id="marketSize" placeholder="What is your estimated market size?" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Market Trends</label>
+                            <textarea class="form-textarea" id="marketTrends" placeholder="What are the current market trends relevant to your business?" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Products/Services -->
+                    <div class="wizard-content" data-step="3">
+                        <h3 style="margin-bottom: 1.5rem;">Products & Services</h3>
+                        <div class="form-group">
+                            <label class="form-label">Main Offerings</label>
+                            <textarea class="form-textarea" id="products" placeholder="What products or services will you offer?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Unique Selling Points</label>
+                            <textarea class="form-textarea" id="uniqueSellingPoints" placeholder="What makes your offerings unique?" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pricing Strategy</label>
+                            <input type="text" class="form-input" id="pricingStrategy" placeholder="How will you price your products/services?" required>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Marketing Strategy -->
+                    <div class="wizard-content" data-step="4">
+                        <h3 style="margin-bottom: 1.5rem;">Marketing Strategy</h3>
+                        <div class="form-group">
+                            <label class="form-label">Digital Marketing Channels</label>
+                            <input type="text" class="form-input" id="digitalMarketing" placeholder="e.g., Social media, SEO, Email marketing" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Traditional Marketing Channels</label>
+                            <input type="text" class="form-input" id="traditionalMarketing" placeholder="e.g., Events, Networking, Print media" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Customer Acquisition Plan</label>
+                            <textarea class="form-textarea" id="acquisitionPlan" placeholder="How will you acquire customers?" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Financial Projections -->
+                    <div class="wizard-content" data-step="5">
+                        <h3 style="margin-bottom: 1.5rem;">Financial Projections</h3>
+                        <div class="form-group">
+                            <label class="form-label">Estimated Startup Cost</label>
+                            <input type="text" class="form-input" id="startupCost" placeholder="Estimated initial investment required" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Monthly Operating Cost</label>
+                            <input type="text" class="form-input" id="operatingCost" placeholder="Estimated monthly operational expenses" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Revenue Model</label>
+                            <textarea class="form-textarea" id="revenueModel" placeholder="How will your business generate revenue?" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="wizard-navigation">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" style="display: none;">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="loading" id="planLoading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">Generating your business plan...</p>
+                </div>
+
+                <div class="plan-result" id="planResult">
+                    <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">
+                        <i class="fas fa-file-alt"></i> Your Business Plan
+                    </h2>
+                    
+                    <div class="plan-section">
+                        <h3><i class="fas fa-building"></i> Business Overview</h3>
+                        <div id="planOverview"></div>
+                    </div>
+
+                    <div class="plan-section">
+                        <h3><i class="fas fa-users"></i> Target Market</h3>
+                        <div id="planMarket"></div>
+                    </div>
+
+                    <div class="plan-section">
+                        <h3><i class="fas fa-box"></i> Products & Services</h3>
+                        <div id="planProducts"></div>
+                    </div>
+
+                    <div class="plan-section">
+                        <h3><i class="fas fa-bullhorn"></i> Marketing Strategy</h3>
+                        <div id="planMarketing"></div>
+                    </div>
+
+                    <div class="plan-section">
+                        <h3><i class="fas fa-chart-line"></i> Financial Projections</h3>
+                        <div id="planFinancial"></div>
+                    </div>
+
+                    <div class="plan-section">
+                        <h3><i class="fas fa-tasks"></i> Next Steps</h3>
+                        <div id="planNextSteps"></div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="window.print()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-print"></i> Print/Download Plan
+                    </button>
+                    
+                    <button class="btn btn-secondary" onclick="location.reload()" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-plus"></i> Create Another Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function changeStep(direction) {
+        // Validate current step before moving
+        if (direction === 1) {
+            const currentContent = document.querySelector(`.wizard-content[data-step="${currentStep}"]`);
+            const requiredFields = currentContent.querySelectorAll('[required]');
+            let valid = true;
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    valid = false;
+                    field.style.borderColor = 'var(--accent)';
+                } else {
+                    field.style.borderColor = 'transparent';
+                }
+            });
+            if (!valid) return;
+        }
+
+        // Hide current content
+        document.querySelector(`.wizard-content[data-step="${currentStep}"]`).classList.remove('active');
+        
+        // Update step indicator
+        document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.remove('active');
+        document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('completed');
+
+        // Move to next/prev step
+        currentStep += direction;
+
+        // Show new content
+        document.querySelector(`.wizard-content[data-step="${currentStep}"]`).classList.add('active');
+        document.querySelector(`.wizard-step[data-step="${currentStep}"]`).classList.add('active');
+
+        // Update navigation buttons
+        document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
+        
+        if (currentStep === totalSteps) {
+            document.getElementById('nextBtn').innerHTML = 'Generate Plan <i class="fas fa-magic"></i>';
+            document.getElementById('nextBtn').onclick = generatePlan;
+        } else {
+            document.getElementById('nextBtn').innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+            document.getElementById('nextBtn').onclick = () => changeStep(1);
+        }
+    }
+
+    async function generatePlan() {
+        // Validate last step
+        const lastContent = document.querySelector(`.wizard-content[data-step="${totalSteps}"]`);
+        const requiredFields = lastContent.querySelectorAll('[required]');
+        let valid = true;
+        requiredFields.forEach(field => {
+            if (!field.value) {
+                valid = false;
+                field.style.borderColor = 'var(--accent)';
+            }
+        });
+        if (!valid) return;
+
+        document.getElementById('businessPlanForm').style.display = 'none';
+        document.querySelector('.wizard-steps').style.display = 'none';
+        document.getElementById('planLoading').classList.add('show');
+
+        const formData = {
+            business_name: document.getElementById('businessName').value,
+            description: document.getElementById('businessDescription').value,
+            industry: document.getElementById('planIndustry').value,
+            target_customer: document.getElementById('targetCustomer').value,
+            market_size: document.getElementById('marketSize').value,
+            market_trends: document.getElementById('marketTrends').value,
+            products: document.getElementById('products').value,
+            unique_selling_points: document.getElementById('uniqueSellingPoints').value,
+            pricing_strategy: document.getElementById('pricingStrategy').value,
+            digital_marketing: document.getElementById('digitalMarketing').value,
+            traditional_marketing: document.getElementById('traditionalMarketing').value,
+            acquisition_plan: document.getElementById('acquisitionPlan').value,
+            startup_cost: document.getElementById('startupCost').value,
+            operating_cost: document.getElementById('operatingCost').value,
+            revenue_model: document.getElementById('revenueModel').value
+        };
+
+        try {
+            const response = await fetch('/generate-plan/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById('planLoading').classList.remove('show');
+                document.getElementById('planResult').classList.add('show');
+
+                const plan = data.plan;
+
+                // Business Overview
+                document.getElementById('planOverview').innerHTML = `
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Business Name:</strong> ${plan.business_overview.name}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Description:</strong> ${plan.business_overview.description}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Industry:</strong> ${plan.business_overview.industry}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Mission:</strong> ${plan.business_overview.mission}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Vision:</strong> ${plan.business_overview.vision}</div>
+                `;
+
+                // Target Market
+                document.getElementById('planMarket').innerHTML = `
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Primary Customers:</strong> ${plan.target_market.primary_customers}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Market Size:</strong> ${plan.target_market.market_size}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Market Trends:</strong> ${plan.target_market.market_trends}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Competitive Advantages:</strong> ${plan.target_market.competitive_advantages.join(', ')}</div>
+                `;
+
+                // Products/Services
+                document.getElementById('planProducts').innerHTML = `
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Main Offerings:</strong> ${plan.products_services.main_offerings}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Pricing Strategy:</strong> ${plan.products_services.pricing_strategy}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Unique Features:</strong> ${plan.products_services.unique_features.join(', ')}</div>
+                `;
+
+                // Marketing Strategy
+                document.getElementById('planMarketing').innerHTML = `
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Digital Marketing:</strong> ${plan.marketing_strategy.digital_marketing.join(', ')}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Traditional Marketing:</strong> ${plan.marketing_strategy.traditional_marketing.join(', ')}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Customer Acquisition:</strong> ${plan.marketing_strategy.customer_acquisition}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Budget Allocation:</strong> ${plan.marketing_strategy.budget_allocation}</div>
+                `;
+
+                // Financial Projections
+                document.getElementById('planFinancial').innerHTML = `
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Startup Cost:</strong> ${plan.financial_projections.startup_cost}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Monthly Operating Cost:</strong> ${plan.financial_projections.monthly_operating_cost}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Break-even Point:</strong> ${plan.financial_projections.break_even_point}</div>
+                    <div class="plan-item"><i class="fas fa-check"></i><strong>Expected ROI:</strong> ${plan.financial_projections.roi}</div>
+                `;
+
+                // Next Steps
+                document.getElementById('planNextSteps').innerHTML = plan.next_steps.map((step, index) => `
+                    <div class="plan-item"><i class="fas fa-arrow-right"></i> ${index + 1}. ${step}</div>
+                `).join('');
+            } else {
+                alert('Error: ' + data.error);
+                document.getElementById('businessPlanForm').style.display = 'block';
+                document.getElementById('planLoading').classList.remove('show');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+            document.getElementById('businessPlanForm').style.display = 'block';
+            document.getElementById('planLoading').classList.remove('show');
+        }
+    }
+</script>
+{% endblock %}

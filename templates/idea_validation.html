@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Idea Validation - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">AI-Powered Idea Validation</h2>
+            <p class="section-subtitle">Get instant analysis of your business idea with market potential scores, feasibility assessments, and personalized recommendations</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card">
+                <form id="ideaValidationForm">
+                    <div class="form-group">
+                        <label class="form-label">Describe Your Business Idea</label>
+                        <textarea class="form-textarea" id="ideaDescription" placeholder="Describe your business idea in detail. What problem does it solve? Who is your target audience? What makes it unique?" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Industry</label>
+                        <select class="form-select" id="industry" required>
+                            <option value="">Select Industry</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="education">Education</option>
+                            <option value="finance">Finance</option>
+                            <option value="retail">Retail</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="food">Food & Beverage</option>
+                            <option value="real_estate">Real Estate</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-magic"></i> Validate My Idea
+                    </button>
+                </form>
+
+                <div class="loading" id="validationLoading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 1rem; color: var(--text-secondary);">Analyzing your idea...</p>
+                </div>
+
+                <div class="validation-result" id="validationResult">
+                    <div class="score-card">
+                        <div class="score-circle" id="scoreCircle" style="--score: 0;">
+                            <span class="score-value"><span id="validationScore">0</span>%</span>
+                        </div>
+                        <p class="score-label">Overall Viability Score</p>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-value" id="marketPotential">0%</div>
+                            <div class="metric-label">Market Potential</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value" id="feasibilityScore">0%</div>
+                            <div class="metric-label">Feasibility Score</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-value" id="riskLevel">-</div>
+                            <div class="metric-label">Risk Level</div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+                        <div id="recommendationsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('ideaValidationForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const ideaDescription = document.getElementById('ideaDescription').value;
+        const industry = document.getElementById('industry').value;
+        
+        if (!ideaDescription || !industry) {
+            alert('Please fill in all fields');
+            return;
+        }
+
+        document.getElementById('ideaValidationForm').style.display = 'none';
+        document.getElementById('validationLoading').classList.add('show');
+
+        try {
+            const response = await fetch('/validate-idea/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    idea_description: ideaDescription,
+                    industry: industry
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById('validationLoading').classList.remove('show');
+                document.getElementById('validationResult').classList.add('show');
+
+                // Animate score
+                animateValue('validationScore', 0, data.validation_score, 1500);
+                document.getElementById('scoreCircle').style.setProperty('--score', data.validation_score);
+
+                animateValue('marketPotential', 0, data.market_potential, 1500, '%');
+                animateValue('feasibilityScore', 0, data.feasibility_score, 1500, '%');
+                document.getElementById('riskLevel').textContent = data.risk_level;
+
+                // Set risk level color
+                const riskElement = document.getElementById('riskLevel');
+                if (data.risk_level === 'Low') {
+                    riskElement.style.color = 'var(--success)';
+                } else if (data.risk_level === 'Medium') {
+                    riskElement.style.color = 'var(--warning)';
+                } else {
+                    riskElement.style.color = 'var(--accent)';
+                }
+
+                // Show recommendations
+                const recommendationsList = document.getElementById('recommendationsList');
+                recommendationsList.innerHTML = data.recommendations.map(rec => `
+                    <div class="recommendation-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${rec}</span>
+                    </div>
+                `).join('');
+            } else {
+                alert('Error: ' + data.error);
+                document.getElementById('ideaValidationForm').style.display = 'block';
+                document.getElementById('validationLoading').classList.remove('show');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+            document.getElementById('ideaValidationForm').style.display = 'block';
+            document.getElementById('validationLoading').classList.remove('show');
+        }
+    });
+
+    function animateValue(id, start, end, duration, suffix = '') {
+        const obj = document.getElementById(id);
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start) + suffix;
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+</script>
+{% endblock %}

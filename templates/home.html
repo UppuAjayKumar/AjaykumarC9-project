@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Business Starter & Mentor Guide - Turn Your Ideas Into Success{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles">
+        <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; top: 60%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 70%; top: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 80%; top: 70%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 40%; top: 80%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 60%; top: 40%; animation-delay: 10s;"></div>
+    </div>
+    <div class="hero-content">
+        <h1 class="hero-title">
+            Transform Your <span>Business Ideas</span> Into Successful Ventures
+        </h1>
+        <p class="hero-subtitle">
+            Your complete ecosystem for entrepreneurship success. Get AI-powered idea validation, 
+            connect with expert mentors, find investors, and discover government schemes - all in one place.
+        </p>
+        <div class="hero-buttons">
+            <a href="/idea-validation/" class="btn btn-primary">
+                <i class="fas fa-magic"></i> Validate Your Idea
+            </a>
+            <a href="/mentors/" class="btn btn-secondary">
+                <i class="fas fa-user-tie"></i> Find Mentors
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Everything You Need to Succeed</h2>
+            <p class="section-subtitle">Comprehensive tools and resources to guide you through every step of your entrepreneurial journey</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in delay-1">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="feature-title">AI Idea Validation</h3>
+                <p class="feature-desc">Get instant AI-powered analysis of your business idea with market potential scores, feasibility assessments, and personalized recommendations.</p>
+            </div>
+            <div class="feature-card fade-in delay-2">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="feature-title">Business Plan Generator</h3>
+                <p class="feature-desc">Create professional business plans in minutes with our step-by-step wizard. Get comprehensive plans covering all essential aspects.</p>
+            </div>
+            <div class="feature-card fade-in delay-3">
+                <div class="feature-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3 class="feature-title">Expert Mentors</h3>
+                <p class="feature-desc">Connect with industry experts and successful entrepreneurs who can guide you through challenges and help you make informed decisions.</p>
+            </div>
+            <div class="feature-card fade-in delay-4">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3 class="feature-title">Investor Connections</h3>
+                <p class="feature-desc">Access a network of investors looking for promising startups. Find the right investors who align with your business vision.</p>
+            </div>
+            <div class="feature-card fade-in delay-5">
+                <div class="feature-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3 class="feature-title">Government Schemes</h3>
+                <p class="feature-desc">Discover and apply for government grants, subsidies, and schemes designed to support startups and small businesses.</p>
+            </div>
+            <div class="feature-card fade-in delay-5">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">Growth Tracking</h3>
+                <p class="feature-desc">Monitor your business progress with built-in analytics and get insights on areas that need improvement.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">{{ stats.mentors|default:"50" }}+</div>
+                <div class="stat-label">Expert Mentors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ stats.investors|default:"100" }}+</div>
+                <div class="stat-label">Active Investors</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ stats.schemes|default:"200" }}+</div>
+                <div class="stat-label">Government Schemes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ stats.ideas_validated|default:"1000" }}+</div>
+                <div class="stat-label">Ideas Validated</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to transform your business idea into reality</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in delay-1">
+                <div class="feature-icon" style="background: rgba(233, 69, 96, 0.2);">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: var(--accent);">1</span>
+                </div>
+                <h3 class="feature-title">Validate Your Idea</h3>
+                <p class="feature-desc">Submit your business idea and get instant AI-powered validation with market analysis, feasibility scores, and actionable recommendations.</p>
+            </div>
+            <div class="feature-card fade-in delay-2">
+                <div class="feature-icon" style="background: rgba(0, 217, 165, 0.2);">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: var(--success);">2</span>
+                </div>
+                <h3 class="feature-title">Create Your Plan</h3>
+                <p class="feature-desc">Generate a comprehensive business plan with our step-by-step wizard covering all aspects from market analysis to financial projections.</p>
+            </div>
+            <div class="feature-card fade-in delay-3">
+                <div class="feature-icon" style="background: rgba(255, 193, 7, 0.2);">
+                    <span style="font-size: 1.5rem; font-weight: 700; color: var(--warning);">3</span>
+                </div>
+                <h3 class="feature-title">Connect & Grow</h3>
+                <p class="feature-desc">Connect with mentors, find investors, and apply for government schemes to turn your business plan into a successful venture.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section" style="background: var(--gradient-1); text-align: center;">
+    <div class="container">
+        <h2 class="section-title" style="margin-bottom: 1rem;">Ready to Start Your Journey?</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem; max-width: 700px;">
+            Join thousands of entrepreneurs who have transformed their ideas into successful businesses with our guidance and support.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="/idea-validation/" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Validate Your Idea Now
+            </a>
+            <a href="/contact/" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

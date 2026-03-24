@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrepreneur Dashboard - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h1 class="section-title">Entrepreneur Dashboard</h1>
+            <p class="section-subtitle">Welcome, {{ user.username }}! Track your business journey</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 3rem;">
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #e94560, #ff6b6b);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_ideas }}</h3>
+                    <p>Ideas Validated</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #00d9a5, #00ffb3);">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_bookings }}</h3>
+                    <p>Mentor Sessions</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ffc107, #ffeb3b);">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_schemes }}</h3>
+                    <p>Schemes Available</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-rocket" style="color: var(--accent);"></i> Get Started
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <a href="/idea-validation/" class="card" style="padding: 1.5rem; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #ff6b6b); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                            <i class="fas fa-robot" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">AI Idea Validation</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Get AI-powered analysis of your business idea</p>
+                    </div>
+                </a>
+                <a href="/business-plan/" class="card" style="padding: 1.5rem; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #00d9a5, #00ffb3); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                            <i class="fas fa-file-alt" style="color: #1a1a2e; font-size: 1.5rem;"></i>
+                        </div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Business Plan</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Generate a professional business plan</p>
+                    </div>
+                </a>
+                <a href="/mentors/" class="card" style="padding: 1.5rem; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #ffc107, #ffeb3b); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                            <i class="fas fa-user-tie" style="color: #1a1a2e; font-size: 1.5rem;"></i>
+                        </div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Find a Mentor</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Connect with industry experts</p>
+                    </div>
+                </a>
+                <a href="/schemes/" class="card" style="padding: 1.5rem; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                            <i class="fas fa-hand-holding-usd" style="color: white; font-size: 1.5rem;"></i>
+                        </div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 0.5rem;">Govt Schemes</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Discover funding opportunities</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Your Ideas -->
+        {% if ideas %}
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-lightbulb" style="color: var(--accent);"></i> Your Validated Ideas
+            </h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Industry</th>
+                        <th>Score</th>
+                        <th>Market Potential</th>
+                        <th>Risk Level</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for idea in ideas %}
+                    <tr>
+                        <td>{{ idea.get_industry_display }}</td>
+                        <td><span class="expertise-tag" style="background: var(--success);">{{ idea.validation_score }}%</span></td>
+                        <td>{{ idea.market_potential }}%</td>
+                        <td>
+                            {% if idea.risk_level == 'Low' %}
+                            <span class="expertise-tag" style="background: var(--success);">Low</span>
+                            {% elif idea.risk_level == 'Medium' %}
+                            <span class="expertise-tag" style="background: var(--warning);">Medium</span>
+                            {% else %}
+                            <span class="expertise-tag" style="background: #e94560;">High</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ idea.created_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <!-- Your Bookings -->
+        {% if bookings %}
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-calendar-alt" style="color: var(--accent);"></i> Your Mentor Sessions
+            </h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mentor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Meeting</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.mentor.name }}</td>
+                        <td>{{ booking.date|date:"M d, Y" }}</td>
+                        <td>{{ booking.time|time:"g:i A" }}</td>
+                        <td>
+                            {% if booking.status == 'pending' %}
+                            <span class="expertise-tag" style="background: var(--warning);">Pending</span>
+                            {% elif booking.status == 'confirmed' %}
+                            <span class="expertise-tag" style="background: var(--success);">Confirmed</span>
+                            {% elif booking.status == 'completed' %}
+                            <span class="expertise-tag" style="background: #6c5ce7;">Completed</span>
+                            {% else %}
+                            <span class="expertise-tag" style="background: #e94560;">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if booking.status == 'confirmed' and booking.google_meet_link %}
+                            <a href="{{ booking.google_meet_link }}" target="_blank" class="btn btn-sm" style="background: #4285F4; color: white;">
+                                <i class="fas fa-video"></i> Join Meeting
+                            </a>
+                            {% elif booking.status == 'completed' %}
+                            <span style="color: var(--text-secondary);"><i class="fas fa-check-circle"></i> Completed</span>
+                            {% else %}
+                            <span style="color: var(--text-secondary);">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'logout' %}" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h1 class="section-title">Admin Dashboard</h1>
+            <p class="section-subtitle">Welcome, {{ user.username }}! Manage the platform</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 3rem;">
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #e94560, #ff6b6b);">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_ideas }}</h3>
+                    <p>Business Ideas</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #00d9a5, #00ffb3);">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_mentors }}</h3>
+                    <p>Mentors</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ffc107, #ffeb3b);">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_investors }}</h3>
+                    <p>Investors</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ total_schemes }}</h3>
+                    <p>Govt Schemes</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <!-- Quick Actions -->
+            <div class="card" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                    <i class="fas fa-bolt" style="color: var(--accent);"></i> Quick Actions
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="/admin/" class="btn btn-primary">
+                        <i class="fas fa-cogs"></i> Django Admin Panel
+                    </a>
+                    <a href="/mentors/" class="btn btn-secondary">
+                        <i class="fas fa-users"></i> Manage Mentors
+                    </a>
+                    <a href="/investors/" class="btn btn-secondary">
+                        <i class="fas fa-building"></i> Manage Investors
+                    </a>
+                    <a href="/schemes/" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> Manage Schemes
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Pending Bookings -->
+            <div class="card" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                    <i class="fas fa-clock" style="color: var(--warning);"></i> Pending Bookings
+                    <span class="expertise-tag" style="float: right;">{{ pending_bookings }}</span>
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="/admin/core/booking/" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i> View All Bookings
+                    </a>
+                    <a href="/contact/" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Contact Messages
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Contacts -->
+        <div class="card" style="padding: 2rem; margin-top: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-envelope-open" style="color: var(--accent);"></i> Recent Contact Messages
+            </h3>
+            {% if recent_contacts %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in recent_contacts %}
+                    <tr>
+                        <td>{{ contact.name }}</td>
+                        <td>{{ contact.subject }}</td>
+                        <td>{{ contact.created_at|date:"M d, Y" }}</td>
+                        <td>
+                            {% if contact.is_resolved %}
+                            <span class="expertise-tag" style="background: var(--success);">Resolved</span>
+                            {% else %}
+                            <span class="expertise-tag" style="background: var(--warning);">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color: var(--text-secondary);">No contact messages yet.</p>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'logout' %}" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

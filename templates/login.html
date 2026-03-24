@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="contact-form" style="max-width: 450px; margin: 0 auto;">
+            <div class="card" style="padding: 2.5rem;">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <h2 class="section-title" style="font-size: 1.75rem;">Welcome Back</h2>
+                    <p class="section-subtitle">Sign in to access your dashboard</p>
+                </div>
+                
+                <div class="alert alert-success" id="successMessage" style="display: none;"></div>
+                <div class="alert alert-error" id="errorMessage" style="display: none;"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary);">
+                    Don't have an account? <a href="{% url 'register' %}">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+    
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/login/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            successMsg.textContent = data.message;
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                window.location.href = '/dashboard/';
+            }, 1000);
+        } else {
+            errorMsg.textContent = data.error;
+            errorMsg.style.display = 'block';
+        }
+    } catch (error) {
+        errorMsg.textContent = 'An error occurred. Please try again.';
+        errorMsg.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}

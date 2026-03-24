@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Investors - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Investor Network</h2>
+            <p class="section-subtitle">Connect with investors looking for promising startups and innovative business ideas</p>
+        </div>
+
+        <div class="filters">
+            <select class="filter-select" id="focusFilter">
+                <option value="">All Investment Focus Areas</option>
+                <option value="Technology">Technology</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Finance">Finance</option>
+                <option value="E-commerce">E-commerce</option>
+                <option value="AI">AI & Machine Learning</option>
+                <option value="Sustainability">Sustainability</option>
+            </select>
+        </div>
+
+        <div class="grid-3" id="investorsGrid">
+            {% for investor in investors %}
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">{{ investor.name.0 }}</div>
+                    <div class="profile-info">
+                        <h3>{{ investor.name }}</h3>
+                        <p class="profile-designation">Investment Partner</p>
+                        <p class="profile-company">{{ investor.company }}</p>
+                    </div>
+                </div>
+                <div class="profile-expertise">
+                    <span class="expertise-tag">{{ investor.investment_focus }}</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ investor.bio|truncatewords:20 }}</p>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">₹{{ investor.investment_range_min|floatformat:0 }}L - {{ investor.investment_range_max|floatformat:0 }}Cr</div>
+                        <div class="profile-stat-label">Investment Range</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="openBookingModal('{{ investor.id }}', '{{ investor.name }}', 'investor')">
+                    <i class="fas fa-video"></i> Schedule Meeting
+                </button>
+            </div>
+            {% empty %}
+            <div class="profile-card" style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                <i class="fas fa-search" style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+                <h3>No Investors Found</h3>
+                <p style="color: var(--text-secondary);">We're currently updating our investor network. Please check back soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Schedule Meeting</h3>
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+        </div>
+        <form id="bookingForm">
+            <input type="hidden" id="investorId">
+            <input type="hidden" id="bookingType" value="investor">
+            <p style="margin-bottom: 1rem; color: var(--text-secondary);">Scheduling meeting with: <strong id="investorNameDisplay"></strong></p>
+            <div class="form-group">
+                <label class="form-label">Preferred Date</label>
+                <input type="date" class="form-input" id="bookingDate" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Preferred Time</label>
+                <input type="time" class="form-input" id="bookingTime" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Notes (Optional)</label>
+                <textarea class="form-textarea" id="bookingNotes" placeholder="What would you like to discuss?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-check"></i> Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('focusFilter').addEventListener('change', filterInvestors);
+
+    function filterInvestors() {
+        const focus = document.getElementById('focusFilter').value.toLowerCase();
+        const cards = document.querySelectorAll('.profile-card');
+
+        cards.forEach(card => {
+            const cardText = card.textContent.toLowerCase();
+            const matchesFocus = !focus || cardText.includes(focus);
+            
+            card.style.display = matchesFocus ? 'block' : 'none';
+        });
+    }
+    
+    // Check authentication status from server-side variable
+    var isAuthenticated = {{ user.is_authenticated|yesno:"true,false" }};
+    
+    function openBookingModal(personId, personName, bookingType) {
+        if (!isAuthenticated) {
+            alert('Please login to schedule a meeting with an investor.');
+            window.location.href = '/login/';
+            return;
+        }
+        
+        document.getElementById('investorId').value = personId;
+        document.getElementById('investorNameDisplay').textContent = personName;
+        document.getElementById('bookingType').value = bookingType;
+        document.getElementById('bookingModal').classList.add('show');
+        
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('bookingDate').min = tomorrow.toISOString().split('T')[0];
+    }
+
+    function closeBookingModal() {
+        document.getElementById('bookingModal').classList.remove('show');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const personId = document.getElementById('investorId').value;
+        const bookingType = document.getElementById('bookingType').value;
+        const date = document.getElementById('bookingDate').value;
+        const time = document.getElementById('bookingTime').value;
+        const notes = document.getElementById('bookingNotes').value;
+
+        try {
+            const response = await fetch('/book-mentor/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    person_id: personId,
+                    booking_type: bookingType,
+                    date: date,
+                    time: time,
+                    notes: notes
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                alert(data.message);
+                closeBookingModal();
+            } else {
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeBookingModal();
+        }
+    });
+</script>
+{% endblock %}
+

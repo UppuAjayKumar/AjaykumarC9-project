@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Investor Dashboard - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <h1 class="section-title">Investor Dashboard</h1>
+            <p class="section-subtitle">Welcome, {{ user.username }}! Discover investment opportunities</p>
+        </div>
+        
+        <!-- Stats Grid -->
+        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-bottom: 3rem;">
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ffc107, #ffeb3b);">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ pending_bookings }}</h3>
+                    <p>Pending Meetings</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #00d9a5, #00ffb3);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ completed_bookings }}</h3>
+                    <p>Completed Meetings</p>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ bookings.count }}</h3>
+                    <p>Total Meetings</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Meetings Table -->
+        {% if bookings %}
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-calendar-alt" style="color: var(--accent);"></i> Your Meetings
+            </h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.date|date:"M d, Y" }}</td>
+                        <td>{{ booking.time|time:"g:i A" }}</td>
+                        <td>{{ booking.get_booking_type_display }}</td>
+                        <td>
+                            {% if booking.status == 'pending' %}
+                            <span class="expertise-tag" style="background: var(--warning);">Pending</span>
+                            {% elif booking.status == 'confirmed' %}
+                            <span class="expertise-tag" style="background: var(--success);">Confirmed</span>
+                            {% elif booking.status == 'completed' %}
+                            <span class="expertise-tag" style="background: #6c5ce7;">Completed</span>
+                            {% else %}
+                            <span class="expertise-tag" style="background: #e94560;">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if booking.status == 'pending' %}
+                            <button class="btn btn-sm btn-success" onclick="confirmBooking({{ booking.id }})">
+                                <i class="fas fa-check"></i> Confirm
+                            </button>
+                            <button class="btn btn-sm btn-error" onclick="updateBooking({{ booking.id }}, 'cancelled')">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            {% elif booking.status == 'confirmed' %}
+                            <a href="{{ booking.google_meet_link }}" target="_blank" class="btn btn-sm" style="background: #4285F4; color: white; margin-bottom: 0.5rem;">
+                                <i class="fas fa-video"></i> Join Meeting
+                            </a>
+                            <button class="btn btn-sm btn-primary" onclick="updateBooking({{ booking.id }}, 'completed')">
+                                <i class="fas fa-check-double"></i> Complete
+                            </button>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        
+        <!-- Investment Opportunities -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-rocket" style="color: var(--accent);"></i> Explore Opportunities
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <a href="/idea-validation/" class="card" style="padding: 1.5rem; text-decoration: none; transition: transform 0.3s;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #e94560, #ff6b6b); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-lightbulb" style="color: white;"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Business Ideas</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Browse validated business ideas</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="/schemes/" class="card" style="padding: 1.5rem; text-decoration: none; transition: transform 0.3s;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #ffc107, #ffeb3b); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-file-contract" style="color: #1a1a2e;"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Govt Schemes</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Explore funding opportunities</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="/mentors/" class="card" style="padding: 1.5rem; text-decoration: none; transition: transform 0.3s;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #00d9a5, #00ffb3); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-chalkboard-teacher" style="color: #1a1a2e;"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-primary); margin-bottom: 0.25rem;">Mentors</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Network with industry experts</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card" style="padding: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--text-primary);">
+                <i class="fas fa-bolt" style="color: var(--accent);"></i> Quick Actions
+            </h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="/investors/" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Find Co-Investors
+                </a>
+                <a href="/business-plan/" class="btn btn-secondary">
+                    <i class="fas fa-file-alt"></i> Business Plans
+                </a>
+                <a href="/contact/" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Contact Support
+                </a>
+            </div>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'logout' %}" class="btn btn-secondary">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function confirmBooking(bookingId) {
+    try {
+        const response = await fetch(`/api/update-booking/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ booking_id: bookingId, status: 'confirmed' })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            let message = data.message;
+            if (data.google_meet_link) {
+                message += '\n\nGoogle Meet Link: ' + data.google_meet_link;
+                message += '\n\nShare this link with the entrepreneur to join the meeting.';
+            }
+            alert(message);
+            location.reload();
+        } else {
+            alert(data.error);
+        }
+    } catch (error) {
+        alert('An error occurred. Please try again.');
+    }
+}
+
+async function updateBooking(bookingId, newStatus) {
+    try {
+        const response = await fetch(`/api/update-booking/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ booking_id: bookingId, status: newStatus })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            alert(data.message);
+            location.reload();
+        } else {
+            alert(data.error);
+        }
+    } catch (error) {
+        alert('An error occurred. Please try again.');
+    }
+}
+</script>
+{% endblock %}

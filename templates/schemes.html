@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Government Schemes - Business Guide{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top: 120px; min-height: 100vh;">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Government Schemes</h2>
+            <p class="section-subtitle">Discover grants, subsidies, and support programs designed to help startups and small businesses grow</p>
+        </div>
+
+        <div class="filters">
+            <select class="filter-select" id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="startup">Startup</option>
+                <option value="women">Women Entrepreneurship</option>
+                <option value="rural">Rural Development</option>
+                <option value="tech">Technology</option>
+                <option value="msme">MSME</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="skill">Skill Development</option>
+            </select>
+        </div>
+
+        <div class="grid-3" id="schemesGrid">
+            {% for scheme in schemes %}
+            <div class="scheme-card">
+                <span class="scheme-category">{{ scheme.get_category_display }}</span>
+                <h3 class="scheme-title">{{ scheme.name }}</h3>
+                <p class="scheme-provider"><i class="fas fa-building"></i> {{ scheme.provider }}</p>
+                <div class="scheme-benefits">
+                    <h4><i class="fas fa-gift"></i> Benefits</h4>
+                    <p style="color: var(--text-secondary);">{{ scheme.benefits|truncatewords:15 }}</p>
+                </div>
+                <div class="scheme-eligibility">
+                    <h4><i class="fas fa-user-check"></i> Eligibility</h4>
+                    <p style="color: var(--text-secondary);">{{ scheme.eligibility|truncatewords:15 }}</p>
+                </div>
+                <p style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-money-bill-wave"></i> {{ scheme.funding_range }}</p>
+                <a href="{{ scheme.application_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-external-link-alt"></i> Apply Now
+                </a>
+            </div>
+            {% empty %}
+            <div class="empty-state" style="grid-column: 1/-1;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h3>No Schemes Available</h3>
+                <p>No government schemes are currently available. Please check back later.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Filter functionality
+    document.getElementById('categoryFilter').addEventListener('change', filterSchemes);
+
+    function filterSchemes() {
+        const category = document.getElementById('categoryFilter').value.toLowerCase();
+        const cards = document.querySelectorAll('.scheme-card');
+
+        cards.forEach(card => {
+            const cardText = card.textContent.toLowerCase();
+            const matchesCategory = !category || cardText.includes(category);
+            
+            card.style.display = matchesCategory ? 'block' : 'none';
+        });
+    }
+</script>
+{% endblock %}
